@@ -40,7 +40,8 @@ class APIClient {
       config.headers['Authorization'] = `Bearer ${this.token}`;
     }
 
-    const timeoutMs = options.timeoutMs || 15000;
+    // Render Free Tier Cold Start를 위해 타임아웃 증가
+    const timeoutMs = options.timeoutMs || 30000; // 30초
     const retries = options.retries ?? 2;
 
     const doFetch = async (attempt) => {
