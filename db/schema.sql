@@ -39,6 +39,8 @@ CREATE TABLE defect (
   trade TEXT,
   content TEXT,
   memo TEXT,
+  photo_near TEXT,
+  photo_far TEXT,
   created_at TIMESTAMP DEFAULT now()
 );
 
