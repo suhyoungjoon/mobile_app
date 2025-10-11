@@ -181,21 +181,33 @@ async function onSaveDefect(){
     let photoNearKey = null;
     let photoFarKey = null;
     
+    console.log('📸 Photo upload check:');
+    console.log('  photo-near dataset.src:', $('#photo-near').dataset.src ? 'YES' : 'NO');
+    console.log('  photo-far dataset.src:', $('#photo-far').dataset.src ? 'YES' : 'NO');
+    console.log('  input-near files:', $('#input-near').files.length);
+    console.log('  input-far files:', $('#input-far').files.length);
+    
     if ($('#photo-near').dataset.src) {
       const nearFile = $('#input-near').files[0];
       if (nearFile) {
+        console.log('  ⬆️ Uploading near photo:', nearFile.name);
         const nearUpload = await api.uploadPhoto(nearFile, 'near');
         photoNearKey = nearUpload.key;
+        console.log('  ✅ Near photo uploaded:', photoNearKey);
       }
     }
     
     if ($('#photo-far').dataset.src) {
       const farFile = $('#input-far').files[0];
       if (farFile) {
+        console.log('  ⬆️ Uploading far photo:', farFile.name);
         const farUpload = await api.uploadPhoto(farFile, 'far');
         photoFarKey = farUpload.key;
+        console.log('  ✅ Far photo uploaded:', photoFarKey);
       }
     }
+    
+    console.log('📤 Sending defect with photos:', { photoNearKey, photoFarKey });
     
     // Create defect
     const defectData = {
