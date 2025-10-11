@@ -8,7 +8,7 @@ const router = express.Router();
 // Create defect item
 router.post('/', authenticateToken, async (req, res) => {
   try {
-    const { case_id, location, trade, content, memo, photo_near_key, photo_far_key } = req.body;
+    const { case_id, location, trade, content, memo, photo_near, photo_far } = req.body;
     const { householdId } = req.user;
 
     // Validate required fields
@@ -23,12 +23,21 @@ router.post('/', authenticateToken, async (req, res) => {
 
     // Insert defect into database
     const insertQuery = `
-      INSERT INTO defect (id, case_id, location, trade, content, memo, created_at)
-      VALUES ($1, $2, $3, $4, $5, $6, NOW())
-      RETURNING id, case_id, location, trade, content, memo, created_at
+      INSERT INTO defect (id, case_id, location, trade, content, memo, photo_near, photo_far, created_at)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+      RETURNING id, case_id, location, trade, content, memo, photo_near, photo_far, created_at
     `;
 
-    const result = await pool.query(insertQuery, [defectId, case_id, location, trade, content, memo || '']);
+    const result = await pool.query(insertQuery, [
+      defectId, 
+      case_id, 
+      location, 
+      trade, 
+      content, 
+      memo || '', 
+      photo_near || null, 
+      photo_far || null
+    ]);
     res.status(201).json(result.rows[0]);
 
   } catch (error) {

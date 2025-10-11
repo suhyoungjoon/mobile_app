@@ -21,6 +21,8 @@ router.get('/', authenticateToken, async (req, res) => {
                  'trade', d.trade,
                  'content', d.content,
                  'memo', d.memo,
+                 'photo_near', d.photo_near,
+                 'photo_far', d.photo_far,
                  'created_at', d.created_at
                )
              ) FILTER (WHERE d.id IS NOT NULL) as defects

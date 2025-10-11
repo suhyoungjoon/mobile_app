@@ -204,8 +204,8 @@ async function onSaveDefect(){
       trade,
       content,
       memo,
-      photo_near_key: photoNearKey,
-      photo_far_key: photoFarKey
+      photo_near: photoNearKey,
+      photo_far: photoFarKey
     };
     
     const newDefect = await api.createDefect(defectData);
