@@ -5,10 +5,10 @@ const path = require('path');
 
 // Render PostgreSQL connection
 const pool = new Pool({
-  connectionString: 'postgresql://insighti_db_user:XdLtT1B6TnbaZrUBRjxX6RjrUoTfCSWK@dpg-d3jle0ndiees73ckef60-a.singapore-postgres.render.com:5432/insighti_db',
-  ssl: {
+  connectionString: process.env.DATABASE_URL || 'postgresql://localhost:5432/insighti_db',
+  ssl: process.env.NODE_ENV === 'production' ? {
     rejectUnauthorized: false
-  }
+  } : false
 });
 
 async function initDatabase() {
